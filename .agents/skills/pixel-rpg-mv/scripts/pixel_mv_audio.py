@@ -237,19 +237,29 @@ def synthesize_y2k_ballad(duration_s: float, out_wav: str, bpm: float = 88.0) ->
 
 
 def prepare_external_audio(src_audio: str, duration_s: float, out_wav: str) -> Dict[str, float]:
-    """Decode any user-supplied MP3/WAV song to 44.1kHz stereo WAV trimmed to duration_s."""
+    """Decode any user-supplied MP3/WAV song to 44.1kHz stereo WAV, peak-safe normalized to ~-14 dBFS."""
     Path(out_wav).parent.mkdir(parents=True, exist_ok=True)
-    subprocess.run(
+    raw = subprocess.check_output(
         [
-            "ffmpeg", "-y", "-v", "error", "-i", src_audio,
+            "ffmpeg", "-v", "error", "-i", src_audio,
             "-t", f"{duration_s:.3f}", "-ar", str(SR), "-ac", "2",
-            "-af", f"afade=t=out:st={max(0.0, duration_s-1.5):.2f}:d=1.5",
-            out_wav,
-        ],
-        check=True,
+            "-af", f"afade=t=in:st=0:d=0.25,afade=t=out:st={max(0.0, duration_s-1.2):.2f}:d=1.2",
+            "-f", "f32le", "-",
+        ]
     )
-    raw = subprocess.check_output(["ffmpeg", "-v", "error", "-i", out_wav, "-f", "f32le", "-ac", "2", "-ar", str(SR), "-"])
-    arr = np.frombuffer(raw, dtype=np.float32)
-    rms = 20.0 * math.log10(float(np.sqrt(np.mean(arr * arr)) + 1e-12))
-    peak = 20.0 * math.log10(float(np.max(np.abs(arr)) + 1e-12))
+    mix = np.frombuffer(raw, dtype=np.float32).reshape(-1, 2).astype(np.float64)
+    cur_rms = float(np.sqrt(np.mean(mix * mix)) + 1e-12)
+    target_rms = 10.0 ** (-14.5 / 20.0)
+    mix *= target_rms / cur_rms
+    peak_lim = 10.0 ** (-1.5 / 20.0)
+    if float(np.max(np.abs(mix))) > peak_lim:
+        mix = peak_lim * np.tanh(mix / peak_lim)
+    rms = 20.0 * math.log10(float(np.sqrt(np.mean(mix * mix)) + 1e-12))
+    peak = 20.0 * math.log10(float(np.max(np.abs(mix)) + 1e-12))
+    pcm = np.clip(mix * 32767.0, -32768, 32767).astype(np.int16)
+    with wave.open(out_wav, "wb") as wf:
+        wf.setnchannels(2)
+        wf.setsampwidth(2)
+        wf.setframerate(SR)
+        wf.writeframes(pcm.tobytes())
     return {"rms_db": round(rms, 2), "peak_db": round(peak, 2)}

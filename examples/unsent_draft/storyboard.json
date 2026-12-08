@@ -1,79 +1,73 @@
 {
-  "title": "未发出的草稿 · 2010年的夏末",
+  "title": "未发出的草稿 · v2 导演级示范版",
   "fps": 24,
   "scale": 4,
   "bpm": 88.0,
   "scenes": [
     {
-      "type": "classroom_2010",
-      "start_s": 0.0,
-      "end_s": 6.8,
-      "speaker": "他",
-      "lyric": "那年六月的黑板还写着毕业倒计时",
-      "date_label": "2010年6月",
-      "duty_label": "值日: 她",
-      "chalk_right": "毕业倒计时",
-      "scoreboard": "青春 0:0 长大"
-    },
-    {
-      "type": "split_rooms",
-      "start_s": 6.8,
-      "end_s": 13.6,
-      "speaker": "合",
-      "lyric": "同样是凌晨零点我们在不同的房间",
-      "clock": "23:47"
-    },
-    {
-      "type": "life_divergence_graph",
-      "start_s": 13.6,
-      "end_s": 20.4,
-      "speaker": "他",
-      "lyric": "分开以后我们的坐标越走越远",
-      "split_word": "分开",
-      "top_label": "聚光灯 · 魅力99",
-      "bot_label": "原创 · 播放3"
-    },
-    {
       "type": "vanity_stat_bars",
-      "start_s": 20.4,
-      "end_s": 27.3,
+      "start_s": 0.0,
+      "end_s": 5.5,
       "speaker": "她",
       "lyric": "镜子前补满魅力却悄悄掉空了真心",
       "items": ["粉底", "眼影", "眼线", "口红", "腮红"]
     },
     {
-      "type": "chat_window",
-      "start_s": 27.3,
-      "end_s": 34.1,
-      "speaker": "她",
-      "lyric": "对话框打了又删最后只剩一句挺好的",
-      "chat_title": "她",
-      "messages": [
-        {"from": "her", "text": "听说你还在写歌？", "at": 0.4},
-        {"from": "me", "text": "嗯", "at": 1.6},
-        {"from": "her", "text": "挺好的", "at": 2.8}
-      ],
-      "draft": "其实我一直很想你"
-    },
-    {
-      "type": "rain_crosswalk",
-      "start_s": 34.1,
-      "end_s": 40.9,
+      "type": "selfie_reaction",
+      "start_s": 5.5,
+      "end_s": 10.5,
       "speaker": "他",
-      "lyric": "雨夜十字路口对上的瞬间像一场错觉",
-      "whisper": "对上了？"
+      "lyric": "隔着屏幕点下红心只敢回一句很美",
+      "reply_bubble": "嗯...很美"
     },
     {
-      "type": "save_slots_finale",
-      "start_s": 40.9,
+      "type": "disco_to_gameboy",
+      "start_s": 10.5,
+      "end_s": 16.5,
+      "speaker": "他",
+      "lyric": "你在聚光灯下摇晃我在掌机里脑补",
+      "split_word": "分开"
+    },
+    {
+      "type": "transform_cut_redline",
+      "start_s": 16.5,
+      "end_s": 22.0,
+      "speaker": "她",
+      "lyric": "换了模样剪断红线又何必再纠结"
+    },
+    {
+      "type": "classroom_2010",
+      "start_s": 22.0,
+      "end_s": 28.0,
+      "speaker": "合",
+      "lyric": "还记得那年六月把粉底投进垃圾桶",
+      "submode": "dunk",
+      "date_label": "2010年6月",
+      "duty_label": "值日: 她",
+      "chalk_right": "毕业倒计时",
+      "scoreboard": "青春 0:0 长大",
+      "scoreboard_after": "青春 2:0 长大"
+    },
+    {
+      "type": "storm_street_scroll",
+      "start_s": 28.0,
+      "end_s": 34.0,
+      "speaker": "合",
+      "lyric": "暴雨天挤在同一把伞下偷笑路人花脸"
+    },
+    {
+      "type": "glass_door_glitch",
+      "start_s": 34.0,
+      "end_s": 40.5,
+      "speaker": "他",
+      "lyric": "玻璃门回头瞬间闪回你当年的素颜"
+    },
+    {
+      "type": "vhs_no_signal",
+      "start_s": 40.5,
       "end_s": 48.0,
       "speaker": "合",
-      "lyric": "翻遍旧存档原来最美的都在那年夏末",
-      "saves": [
-        ["SAVE 01  2010", "天台 · 夕阳"],
-        ["SAVE 02  2012", "雨天 · 公交站"],
-        ["SAVE 03  2014", "烟火 · 末班车"]
-      ]
+      "lyric": "录像带播到尽头提示无法返回从前"
     }
   ]
 }

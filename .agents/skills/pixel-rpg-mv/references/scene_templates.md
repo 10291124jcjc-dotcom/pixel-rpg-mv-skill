@@ -1,25 +1,20 @@
-# Pixel RPG MV Scene Templates (`storyboard.json`)
+# Pixel RPG MV Scene Templates v2.0 (`storyboard.json`)
 
-## Top-Level Fields
-- `title`: Song/MV title.
-- `fps`: Default `24` (matches classic pixel animation feel).
-- `scale`: Integer nearest-neighbor scale from `320×180` (`4` = `1280×720`, `6` = `1920×1080`).
-- `bpm`: Tempo for built-in 8-bit Y2K ballad synthesizer (ignored if `--audio` is supplied).
-- `scenes`: Ordered array of timed scene entries.
-
-## Per-Scene Common Fields
-- `type`: One of the 7 templates below.
-- `start_s`, `end_s`: Start and end timestamps in seconds.
-- `speaker`: `"他"` (gold), `"她"` (pink), or `"合"` (lavender).
-- `lyric`: Chinese/English lyric line rendered with karaoke wipe inside the bottom RPG dialogue bar.
-
-## All 7 Templates
-| Type | Visual Metaphor | Extra Fields |
-| :--- | :--- | :--- |
-| `classroom_2010` | Green chalkboard, top scoreboard, paper-ball toss arc into trash can, school-uniform duo | `date_label`, `duty_label`, `chalk_right`, `scoreboard` |
-| `split_rooms` | Left late-night studio with DAW equalizer & guitar; right glowing vanity mirror room | `clock` |
-| `life_divergence_graph` | Polaroid shared memory splitting into rising pink charm line vs falling yellow indie-music line | `split_word`, `top_label`, `bot_label` |
-| `vanity_stat_bars` | Bulb-lit mirror, 5-step makeup checklist (+99), top-left `魅力` bar rising vs bottom-left `真心` bar draining | `items` (up to 5 strings) |
-| `chat_window` | Retro phone chat bubbles + read receipt + bottom draft that types out and deletes itself unsent | `chat_title`, `messages`, `draft` |
-| `rain_crosswalk` | Framed rainy night street, yellow umbrella, dotted eye-contact sightline | `whisper` |
-| `save_slots_finale` | RPG `"- 读取存档 -"` bouncing cursor transitioning into starry twin portraits + pixel fireworks | `saves` (`[[title, sub], ...]`) |
+## All 15 Built-in Director Templates
+| Type | Visual Metaphor & Motion Gag |
+| :--- | :--- |
+| `vanity_stat_bars` | Bulb-lit mirror with live 5-stage progressive makeup on face, `+10` / `-20` floating popups, `魅力` rising vs `真心` draining |
+| `selfie_reaction` | Diagonal split screen: winking selfie (`她的自拍`) vs boy tapping heart (`+1` flying heart + `"嗯...很美"` bubble) |
+| `disco_to_gameboy` | Spinning disco ball & neon laser dance floor -> comedy cut to green GameBoy `"脑补中"` faceplant (`"啪"`) |
+| `transform_cut_redline` | 3-stage outfit flash (`"变身!"`) -> white stage tangled red yarn (`"纠结"`) snipped by scissors (`"咔!"`) -> `"何必纠结"` |
+| `radar_avoid` | City street map HUD (`"距离 4.0km / 隐身模式"`) with boy & girl dots dodging each other |
+| `glass_door_glitch` | Glass-door double-take (`"! !"`) -> close-up RGB-split pixel Glitch flashback to 2009 bare-faced ponytail (`"素颜 100%"`) |
+| `classroom_2010` | `submode="crossout"` crosses out 3 cosmetics (`✕ ✕ ✕`); `submode="dunk"` dunks into trash can, flips scoreboard `0:0 -> 2:0`, `"进球!"` + dual cheering |
+| `storm_street_scroll` | Full-screen lightning flash (`"轰隆"`) -> horizontally scrolling storefronts (`奶茶/文具/书店/冰室`) + shared umbrella + crying-mascara bystander + `"噗/哈哈"` |
+| `memory_burial` | 4 Polaroids (`喜/怒/哀/乐`) snapping in -> dropping into cardboard box labeled `"昨天"` |
+| `vhs_no_signal` | Camcorder `▶ PLAY` 2009 meadow memory -> sudden static snow -> retro blue TV screen `"NO SIGNAL / 无法返回 · 从前"` |
+| `split_rooms` | Synchronized late-night clocks (`23:47`), DAW equalizer studio vs vanity mirror room |
+| `life_divergence_graph` | Polaroid shared memory splitting into rising pink charm line vs falling yellow indie-music line |
+| `chat_window` | Retro phone chat bubbles + read receipt + bottom draft typing out and deleting itself unsent |
+| `rain_crosswalk` | Framed rainy night street, yellow umbrella, dotted eye-contact sightline |
+| `save_slots_finale` | RPG `"- 读取存档 -"` bouncing cursor -> starry twin portraits under pixel fireworks |
