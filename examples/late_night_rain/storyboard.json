@@ -1,0 +1,49 @@
+{
+  "title": "凌晨两点的末班车",
+  "fps": 24,
+  "scale": 4,
+  "bpm": 84.0,
+  "scenes": [
+    {
+      "type": "split_rooms",
+      "start_s": 0.0,
+      "end_s": 8.0,
+      "speaker": "他",
+      "lyric": "耳机里单曲循环着十年前的老唱片",
+      "clock": "02:05"
+    },
+    {
+      "type": "chat_window",
+      "start_s": 8.0,
+      "end_s": 16.0,
+      "speaker": "她",
+      "lyric": "那些没发出的晚安都留在了草稿箱",
+      "chat_title": "旧联系人",
+      "messages": [
+        {"from": "her", "text": "你那天下雨带伞了吗", "at": 0.5},
+        {"from": "me", "text": "带了", "at": 2.0}
+      ],
+      "draft": "其实一直在等你"
+    },
+    {
+      "type": "rain_crosswalk",
+      "start_s": 16.0,
+      "end_s": 24.0,
+      "speaker": "他",
+      "lyric": "街灯把雨滴照成一行行掉落的像素",
+      "whisper": "别回头"
+    },
+    {
+      "type": "save_slots_finale",
+      "start_s": 24.0,
+      "end_s": 32.0,
+      "speaker": "合",
+      "lyric": "如果人生也能读档我还是会走向你",
+      "saves": [
+        ["SAVE 01  2011", "校门 · 晚风"],
+        ["SAVE 02  2013", "车站 · 长椅"],
+        ["SAVE 03  2016", "夏夜 · 烟花"]
+      ]
+    }
+  ]
+}
