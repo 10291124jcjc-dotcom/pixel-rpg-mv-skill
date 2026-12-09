@@ -248,6 +248,15 @@ def prepare_external_audio(src_audio: str, duration_s: float, out_wav: str) -> D
         ]
     )
     mix = np.frombuffer(raw, dtype=np.float32).reshape(-1, 2).astype(np.float64)
+    target_samples = round(duration_s * SR)
+    missing = target_samples - len(mix)
+    if not len(mix) or missing > round(0.02 * SR):
+        raise ValueError(
+            f"Custom audio is {len(mix) / SR:.3f}s, shorter than the "
+            f"{duration_s:.3f}s storyboard. Use a longer track or adjust scene timings."
+        )
+    if missing > 0:
+        mix = np.pad(mix, ((0, missing), (0, 0)))
     cur_rms = float(np.sqrt(np.mean(mix * mix)) + 1e-12)
     target_rms = 10.0 ** (-14.5 / 20.0)
     mix *= target_rms / cur_rms
